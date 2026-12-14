@@ -1,9 +1,13 @@
 class Solution:
-    def twoSum(self, nums: List[int], target: int) -> List[int]:
-        d={}
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        ans={}
+
         for i in range(len(nums)):
             rem=target-nums[i]
-            if rem in d:
-                return [i,d[rem]] # can return without [] or can use ()
-            else:
-                d[nums[i]]=i
+
+            if rem in ans:
+                return [ans[rem],i]
+            
+            ans[nums[i]]=i
+
+        return []
