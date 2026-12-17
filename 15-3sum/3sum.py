@@ -1,25 +1,36 @@
 class Solution:
+    def twosum(self,target,nums,i,j,res):
+        while i<j:
+            if nums[i]+nums[j]>target:
+                j-=1
+            elif nums[i]+nums[j]<target:
+                i+=1
+            else:
+                while i<j and nums[i]==nums[i+1]:
+                    i+=1
+                while i<j and nums[i]==nums[i+1]:
+                    i+=1
+
+                res.append([-target,nums[i],nums[j]])
+
+                i+=1
+                j-=1
+
     def threeSum(self, nums: list[int]) -> list[list[int]]:
+        n=len(nums)
+        res=[]
+        if n <3:
+            return []
         nums.sort()
-        ans=[]
-        for i in range(0,len(nums)-2):
+
+
+        for i in range(n-2): #for fixing n1
             if i>0 and nums[i]==nums[i-1]:
                 continue
-            j=i+1
-            k=len(nums)-1
-            while j<k:
-                sum=nums[i]+nums[j]+nums[k]
-                if sum==0:
-                    ans.append([nums[i],nums[j],nums[k]])
-                    j+=1
-                    k-=1
-                    while j<k and nums[j]==nums[j-1]:
-                        j+=1
-                    while j<k and nums[k]==nums[k+1]:
-                        k-=1
-                elif sum<0:
-                    j+=1
-                else:
-                    k-=1
+        
+            n1=nums[i]
+            target=-n1
 
-        return ans
+            self.twosum(target,nums,i+1,n-1,res)
+            
+        return res
