@@ -1,10 +1,3 @@
 class Solution:
     def containsDuplicate(self, nums: list[int]) -> bool:
-        ans=set()
-
-        for i in nums:
-            if i in ans:
-                return True
-            else:
-                ans.add(i)
-        return False
+        return len(nums)!=len(set(nums))
